@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
 
-
+import FoodListingCard from "./components/FoodListingCard.jsx";
 import FoodListingList from "./components/FoodListingList.jsx";
 
 /*
