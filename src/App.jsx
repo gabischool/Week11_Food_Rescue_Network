@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
-
+import FoodListingList from "./components/FoodListingList";
+import { foodListings, isListingClosingSoon } from "./data/foodListings";
 /*
  * App.jsx — header, stats and footer are done.
  *
@@ -49,11 +49,12 @@ function App() {
         </div>
       </header>
 
-      <div className="board-empty">
-        The board is empty. Build your components in{" "}
-        <strong>src/components/</strong>, then render the list here — see the
-        notes at the top of this file.
+     
+        <div className="board-empty">
+        <FoodListingList listings={listings} />
       </div>
+      
+      
 
       <footer className="board-footer">
         Food Rescue Network is a classroom prototype. All providers, pickup

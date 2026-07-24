@@ -8,14 +8,18 @@
  *
  * Replace the placeholder box. Write this after the card.
  */
-function FoodListingList() {
+import FoodListingCard from "./FoodListingCard";
+
+function FoodListingList( foods ) {
   return (
     <div className="board-grid">
-      <div className="board-empty">
-        FoodListingList is still showing its placeholder.
-      </div>
+      {foods.listings.map((food) => (
+        <FoodListingCard cunto={food} />
+
+      ))}
     </div>
   );
 }
 
 export default FoodListingList;
+
