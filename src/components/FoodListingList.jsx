@@ -1,20 +1,51 @@
-/*
- * FoodListingList — App hands it the whole array; it renders one card
- * per listing inside the .board-grid below.
- *
- * You need the card component in here, each card needs its own listing,
- * and React needs a stable way to tell the cards apart (the array
- * position is not it).
- *
- * Replace the placeholder box. Write this after the card.
- */
-function FoodListingList() {
+// import FoodListingCard from "./FoodListingCard";
+
+
+// /*
+
+
+
+//  * FoodListingList — App hands it the whole array; it renders one card
+//  * per listing inside the .board-grid below.
+//  *
+//  * You need the card component in here, each card needs its own listing,
+//  * and React needs a stable way to tell the cards apart (the array
+//  * position is not it).
+//  *
+//  * Replace the placeholder box. Write this after the card.
+//  */
+
+// // function FoodListingList({listing}) {
+// //   return (
+// //     <div className="board-grid">
+    
+// //         {listings.map((listing) => (
+// //           <FoodListingCard key={listing.id} listing={listing}/>
+        
+        
+
+// // ))}
+
+        
+      
+// //       </div>
+// //   );
+// // }
+
+
+
+// export default FoodListingList;
+import FoodListingCard from "./FoodListingCard.jsx";
+
+
+function FoodListingList({listings}) {
   return (
     <div className="board-grid">
-      <div className="board-empty">
-        FoodListingList is still showing its placeholder.
+    {listings.map((listing) => (
+      <FoodListingCard key={listing.id} listing={listing} />
+    ))}  
       </div>
-    </div>
+   
   );
 }
 

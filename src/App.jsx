@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
-
+import FoodListingList from "./components/FoodListingList.jsx"
 /*
  * App.jsx — header, stats and footer are done.
  *
@@ -11,7 +11,7 @@ import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
  * Build order: card, list, then here.
  */
 function App() {
-  const [listings] = useState(foodListings);
+  const [listings, setListing] = useState(foodListings);
 
   const totalPortions = listings.reduce(
     (runningTotal, listing) => runningTotal + listing.portions,
@@ -21,9 +21,10 @@ function App() {
 
   return (
     <div className="board">
+
       <header className="board-header">
         <p className="board-eyebrow">Community Food Board</p>
-
+         
         <h1 className="board-title">Food Rescue Network</h1>
 
         <p className="board-subtitle">
@@ -32,8 +33,9 @@ function App() {
           volunteer collectors pick it up and get it to people who need it —
           before the pickup window closes.
         </p>
-
+         
         <div className="board-stats">
+          
           <div className="stat">
             <span className="stat-value">{listings.length}</span>
             <span className="stat-label">Listings available</span>
@@ -49,11 +51,13 @@ function App() {
         </div>
       </header>
 
+{/*   
       <div className="board-empty">
         The board is empty. Build your components in{" "}
         <strong>src/components/</strong>, then render the list here — see the
         notes at the top of this file.
-      </div>
+      </div> */}
+      <FoodListingList listings={listings}/>
 
       <footer className="board-footer">
         Food Rescue Network is a classroom prototype. All providers, pickup

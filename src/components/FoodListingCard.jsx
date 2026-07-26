@@ -1,3 +1,7 @@
+import{isListingClosingSoon} from "../data/foodListings"
+import { useState } from "react";
+
+
 /*
  * FoodListingCard — renders ONE listing. Markup and CSS are done.
  *
@@ -10,9 +14,11 @@
  * The card remembers its own open/closed state: show the panel only
  * when open, and flip the button label.
  */
-function FoodListingCard() {
-  const isClosingSoon = false;
-  const isFeatured = false;
+
+function FoodListingCard({listing}) {
+  const[isOpen,setIsOpen] = useState(false);
+  const isClosingSoon = isListingClosingSoon(listing);
+  const isFeatured =listing .features;
 
   const closingClass = isClosingSoon ? " listing-card--closing" : "";
   const featuredClass = isFeatured ? " listing-card--featured" : "";
@@ -21,8 +27,8 @@ function FoodListingCard() {
   return (
     <article className={cardClassName}>
       <div className="listing-media">
-        <img src="PLACEHOLDER" alt="PLACEHOLDER" />
-        <div className="listing-media-tag">PLACEHOLDER portions</div>
+        <img src={listing. imageUrl} alt={listing. imageUrl} />
+        <div className="listing-media-tag">{listing.portions}portions </div>
       </div>
 
       <div className="listing-body">
@@ -30,8 +36,8 @@ function FoodListingCard() {
         <p className="listing-provider">{listing.provider}</p>
 
         <div className="badge-row">
-          <span className="badge badge--category">PLACEHOLDER</span>
-          <span className="badge badge--available">PLACEHOLDER</span>
+          <span className="badge badge--category">{listing.category}</span>
+          <span className="badge badge--available">{listing.status}</span>
 
           {isClosingSoon && (
             <span className="badge badge--closing">Closing Soon</span>
@@ -42,34 +48,35 @@ function FoodListingCard() {
         </div>
 
         <div className="listing-meta">
+          
           <span className="listing-meta-item">
             <span aria-hidden="true">📍</span>
-            PLACEHOLDER
+            {listing. pickupNeighborhood}
           </span>
           <span className="listing-meta-item">
             <span aria-hidden="true">🍽️</span>
-            Feeds about PLACEHOLDER
+            Feeds about {listing.portions} People
           </span>
         </div>
 
         <button type="button" className="details-button">
-          Show pickup details
+          Show pickup details{listing.description}
         </button>
 
         <div className="listing-details">
           <div className="detail-row">
             <span className="detail-label">About</span>
-            <span className="detail-value">PLACEHOLDER</span>
+            <span className="detail-value">{listing. description}</span>
           </div>
 
           <div className="detail-row">
             <span className="detail-label">Neighbourhood</span>
-            <span className="detail-value">PLACEHOLDER</span>
+            <span className="detail-value">{listing. pickupNeighborhood}</span>
           </div>
 
           <div className="detail-row">
             <span className="detail-label">Storage</span>
-            <span className="detail-value">PLACEHOLDER</span>
+            <span className="detail-value">{listing.storageInstructions}</span>
           </div>
 
           <div className="detail-row">
