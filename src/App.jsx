@@ -1,46 +1,53 @@
 import { useState } from "react";
-import FoodListingList from "./components/FoodListingList";
-import { foodListings, isListingClosingSoon } from "./data/foodListings";
-/*
- * App.jsx — header, stats and footer are done.
- *
- * The listings are in state below. Something has to turn them into the
- * grid of cards — that component is in src/components/. Bring it in,
- * give it what it needs, then drop the placeholder box.
- *
- * Build order: card, list, then here.
- */
-function App() {
-  const [listings] = useState(foodListings);
+import { foodListings, isListingClosingSoon } from "./data/foodListings.js";
+import { getCategoryImage } from "./data/listingOptions.js";
+import FoodListingForm from "./components/FoodListingForm.jsx";
+import FoodListingList from "./components/FoodListingList.jsx";
 
-  const totalPortions = listings.reduce(
-    (runningTotal, listing) => runningTotal + listing.portions,
-    0
-  );
+function App() {
+  const [listings, setListings] = useState(foodListings);
+
+  const availableListings = listings.filter((l) => l.status === "Available");
+  const availableCount = availableListings.length;
+  const availablePortions = availableListings.reduce((sum, l) => sum + l.portions, 0);
   const closingSoonCount = listings.filter(isListingClosingSoon).length;
+
+  // Wired for you: your form's onValid calls this, and the new listing appears.
+  function handleAddListing(draft) { 
+    const newListing = {
+      ...draft,
+      id: crypto.randomUUID(),
+      status: "Available",
+      featured: false,
+      postedByMe: true,
+      allergens: [],
+      storageInstructions: "Confirm safe storage with the provider at pickup.",
+      imageUrl: getCategoryImage(draft.category),
+    };
+    setListings((prev) => [newListing, ...prev]);
+  }
+
+  // STRETCH: write handleDeleteListing (filter listings by id) and pass it as
+  // onDelete to <FoodListingList>. A Delete button then shows on your listings.
 
   return (
     <div className="board">
       <header className="board-header">
-        <p className="board-eyebrow">Community Food Board</p>
-
+        <p className="board-eyebrow">Community Board</p>
         <h1 className="board-title">Food Rescue Network</h1>
-
         <p className="board-subtitle">
-          Good food gets thrown away every day while neighbours go without.
-          Bakeries, grocers, caterers and restaurants post their surplus here;
-          volunteer collectors pick it up and get it to people who need it —
-          before the pickup window closes.
+          Surplus food from local providers. Post what you have to share, and it
+          goes straight onto the board for neighbours to collect.
         </p>
 
         <div className="board-stats">
           <div className="stat">
-            <span className="stat-value">{listings.length}</span>
-            <span className="stat-label">Listings available</span>
+            <span className="stat-value">{availableCount}</span>
+            <span className="stat-label">Listings available now</span>
           </div>
           <div className="stat">
-            <span className="stat-value">{totalPortions}</span>
-            <span className="stat-label">Portions being rescued</span>
+            <span className="stat-value">{availablePortions}</span>
+            <span className="stat-label">Portions available now</span>
           </div>
           <div className="stat">
             <span className="stat-value">{closingSoonCount}</span>
@@ -49,17 +56,16 @@ function App() {
         </div>
       </header>
 
-     
-        <div className="board-empty">
+      <FoodListingForm onAddListing={handleAddListing} />
+
+      <main>
         <FoodListingList listings={listings} />
-      </div>
-      
-      
+      </main>
 
       <footer className="board-footer">
-        Food Rescue Network is a classroom prototype. All providers, pickup
-        locations and listings on this board are fictional — please do not
-        turn up anywhere expecting soup.
+        Food Rescue Network is a classroom prototype for learning React. It
+        isn&apos;t a real food-sharing service and makes no food-safety
+        guarantees. All providers and neighbourhoods are fictional.
       </footer>
     </div>
   );

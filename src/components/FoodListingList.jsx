@@ -1,25 +1,21 @@
-/*
- * FoodListingList — App hands it the whole array; it renders one card
- * per listing inside the .board-grid below.
- *
- * You need the card component in here, each card needs its own listing,
- * and React needs a stable way to tell the cards apart (the array
- * position is not it).
- *
- * Replace the placeholder box. Write this after the card.
- */
-import FoodListingCard from "./FoodListingCard";
+import FoodListingCard from "./FoodListingCard.jsx";
 
-function FoodListingList( foods ) {
+function FoodListingList({ listings, onDelete }) {
+  if (listings.length === 0) {
+    return (
+      <div className="board-grid">
+        <p className="board-empty">No listings yet. Post the first one above.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="board-grid">
-      {foods.listings.map((food) => (
-        <FoodListingCard cunto={food} />
-
+      {listings.map((listing) => (
+        <FoodListingCard key={listing.id} listing={listing} onDelete={onDelete} />
       ))}
     </div>
   );
 }
 
 export default FoodListingList;
-
